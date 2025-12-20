@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import '../../vendor/livewire/flux/dist/flux.css';
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tailwind v4: どこをスキャンするか（無いと生成が薄くなることがある） */
+@source "../views/**/*.blade.php";
+@source "../js/**/*.js";
+
+/* ブランドカラー（#15244Dを軸に、明るい段階も用意） */
+@theme {
+    --color-accent: #15244D;
+    --color-accent-content: #2A3C73;
+    /* 明るめ */
+    --color-brand-50: #eef2ff;
+    --color-brand-100: #e0e7ff;
+    --color-brand-200: #c7d2fe;
+    --color-brand-300: #a5b4fc;
+    --color-brand-400: #818cf8;
+    --color-brand-500: #6366f1;
+    --color-brand-600: #3b4aa6;
+    /* 明度上げた寄り */
+    --color-brand-700: #2a377f;
+    --color-brand-800: #1f2d63;
+    --color-brand-900: #15244D;
+    /* 指定色 */
+}
+
+/* 使い回し部品（Bladeでclass短くできる） */
+@layer components {
+    .btn-primary {
+        @apply inline-flex items-center justify-center rounded-md bg-brand-900 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800 active:bg-brand-900 disabled:opacity-50;
+    }
+
+    .btn-ghost {
+        @apply inline-flex items-center justify-center rounded-md border border-brand-200 px-4 py-2 text-sm font-medium text-brand-900 hover:bg-brand-50 disabled:opacity-50;
+    }
+
+    .link-primary {
+        @apply text-brand-900 underline underline-offset-4 hover:text-brand-700;
+    }
+
+    .card {
+        @apply rounded-lg border border-zinc-200 bg-white;
+    }
+}
